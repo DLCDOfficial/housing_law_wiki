@@ -25,7 +25,7 @@ const ComboBox = ({ onChange }) => {
         const { tags } = config;
         if (tags) { tags.forEach((tag) => uniqTags.add(tag)) }
     });
-    const _items = Array.from(uniqTags).map((tag) => {
+    const _items = Array.from(uniqTags).sort((a, b) => a.localeCompare(b)).map((tag) => {
         return (
             <calcite-combobox-item
                 key={tag}
@@ -51,7 +51,12 @@ const Home = () => {
         .sort((a, b) => !!a.development - !!b.development )
         .map(({ title, route, description, development, tags }) => {
             tags = tags ?? [];
-            const hasMatch = selectedTags.length == 0 || tags.some(tag => selectedTags.includes(tag));
+            const hasMatch = 
+                selectedTags.length === 0 || 
+                tags.some(tag => {
+                    return selectedTags.includes(tag) || 
+                    (tag === "Cities with a population of 2,500 or greater" && selectedTags.includes("Cities with a population of 25,000 or greater"))
+                });
             return hasMatch ? (
                 <calcite-card key={route} label={title} disabled={development}>
                     <span slot="heading">
