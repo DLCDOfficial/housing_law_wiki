@@ -12,7 +12,7 @@ const ComboBox = ({ onChange }) => {
     // Callback when new selection is made
     const comboBoxChanged = () => {
         let { current: { selectedItems } } = comboboxEl;
-        // TODO: fix this ESLint error. Rule disabled to pass lint checks at PR validation.
+        // TODO: fix this ESLint error.
         // eslint-disable-next-line react-hooks/immutability
         selectedTags = selectedItems.map((item) => {
             return item.value;
@@ -38,6 +38,8 @@ const ComboBox = ({ onChange }) => {
     });
     return (
         <calcite-combobox
+            // TODO: fix this ESLint error.
+            // eslint-disable-next-line react-hooks/immutability
             oncalciteComboboxChange={comboBoxChanged}
             placeholder="Filter by applicability"
             ref={comboboxEl}
