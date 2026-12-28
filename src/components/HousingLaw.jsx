@@ -50,7 +50,10 @@ const HousingLaw = () => {
             .catch(() => {
                 console.warn(`no qa config found for ${law}`);
             });
-    }, []);
+    }, 
+    // TODO: Resolve lint issue
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []);
     return (
         <div className="markdown-body">
             <Markdown
