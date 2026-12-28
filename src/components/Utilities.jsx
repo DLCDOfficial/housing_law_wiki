@@ -1,4 +1,4 @@
-const LinkComponent = ({node,...props}) => {
+const LinkComponent = ({...props}) => {
   return (
     <a 
       {...props} 
